@@ -198,40 +198,40 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
   <section class="block gut" id="how">
     <div class="head">
       <h2>How it works</h2>
-      <p>The agents accept submitted tasks communicating with each other via a shared SQLite DB
+      <p>The agents accept submitted tasks via a shared SQLite DB
         where they then access the sandbox through the Control-Plane (NodeJS Environment)
         to perform testing, attempting to fix the script.</p>
     </div>
 
     <div class="sides" role="group" aria-label="Agents call fc-core over HTTP; fc-core reaches the Firecracker MicroVM over SSH">
-      <div class="tile"><h3>Agents</h3><p>The Agents, SQLite and Ollama all run as an ordinary user and never execute the code directly during testing. The code only runs inside the sandbox, separated by the Control Plane.</p></div>
+      <div class="tile"><h3>Agents</h3><p>The Agents, SQLite and Ollama all run as an ordinary user and never execute the script directly during testing. The script only runs inside the sandbox, separated by the Control Plane.</p></div>
       <div class="link"><i>⇄</i>HTTP</div>
-      <div class="tile"><h3>fc-core (Control Plane)</h3><p>The Node.js server on port 3000. It is the only part with admin/root rights: it mounts the image, boots the VM and cleans up.</p></div>
+      <div class="tile"><h3>cp-nj (Control Plane)</h3><p>This is the Node.js server running on port 3000. It is the only part with admin/root rights: it mounts the image, boots the VM and cleans up.</p></div>
       <div class="link"><i>⇄</i>SSH</div>
-      <div class="tile"><h3>Firecracker MicroVM (Sandbox)</h3><p>Has its own kernel and no internet. Built from a small Alpine image and deleted after every run.</p></div>
+      <div class="tile"><h3> MicroVM (Sandbox)</h3><p>With the help of Firecracker the MicroVM Boots up that has its own kernel and no internet. Built from a small Alpine image and deleted after every run.</p></div>
     </div>
     <!-- <p class="cap">Agents know one call: <code>POST /sandbox/run</code>. The sandbox technology can change without touching an agent.</p> -->
 
-    <h3 class="sub-h">Journey resolving a bug</h3>
+    <h3 class="sub-h">The journey in resolving a bug.</h3>
     <div class="grid g5">
-      <div class="tile"><span class="step-no">Step 1</span><h3>Submit a task</h3><p><code>cli.submit</code> or <code>cli.submit_prompt</code> writes a task to the inbox file for the script to be checked. The Supervisor then moves it into the <code>tasks</code> table.</p></div>
-      <div class="tile"><span class="step-no">Step 2</span><h3>Test Engineer</h3><p>Picks up the task and runs the script in a fresh sandbox. Exit code 0 means the script ran successfully. Anything else opens an incident.</p></div>
-      <div class="tile"><span class="step-no">Step 3</span><h3>Debugger</h3><p>The incident is passed to the Debugger, which reads the source, runs a static check and asks the LLM what is wrong. It then proposes a fix but edits nothing.</p></div>
-      <div class="tile"><span class="step-no">Step 4</span><h3>Repair</h3><p>The Repair agent copies and patches the submitted script, then runs the real test in a new sandbox. If it fails, the task goes back to the Debugger for further diagnosis.</p></div>
-      <div class="tile"><span class="step-no">Step 5</span><h3>Confirm</h3><p>The Test Engineer tests the patched script. A pass resolves the incident. After five failed rounds it is escalated to a person.</p></div>
+      <div class="tile"><span class="step-no">Step 1</span><h3>Submit a task</h3><p>In the terminal a task is submitted using<code>cli.submit</code> or <code>cli.submit_prompt</code> commands that writes a task to the inbox to be checked. The Supervisor then moves it into the <code>tasks</code> table.</p></div>
+      <div class="tile"><span class="step-no">Step 2</span><h3>Test Engineer</h3><p>The Test Engineer agent picks up the task to check and run the script in a fresh sandbox. If the result (Using default settings) is "Exit code 0" then the script ran successfully. Anything else opens an incident.</p></div>
+      <div class="tile"><span class="step-no">Step 3</span><h3>Debugger</h3><p>The incident is passed to the Debugger, which reads the submitted script's source code, runs a static check for syntax errors and missing names, and asks the LLM what is wrong. It then proposes fix for the Repair agent to handle.</p></div>
+      <div class="tile"><span class="step-no">Step 4</span><h3>Repair</h3><p>The Repair agent copies and patches the submitted script and runs the real test in a new sandbox. If it fails, the task goes back to the Debugger for further diagnosis.</p></div>
+      <div class="tile"><span class="step-no">Step 5</span><h3>Confirm</h3><p>The Test Engineer tests the patched script. A pass confirms the fix and resolves the incident. After five failed rounds it is escalated to a person.</p></div>
     </div>
 
     <div class="grid" style="margin-top:1.5rem">
       <div class="tile">
         <h3>What submit_prompt asks</h3>
         <ul>
-          <li>B: Path &amp; params used to run the script</li>
+          <li>B:  Script Path &amp; parameters to run </li>
           <li>B2: How many times to submit this task</li>
           <li>C1: Exit code</li>
           <li>C2: Text expected in the console output</li>
           <li>C3: Files the script should create</li>
           <li>C4: Key words inside those files</li>
-          <li>C5: Treat a miss in C2 to C4 as a "Caution" instead of a real failure</li>
+          <li>C5: Treat options C2 to C4 as a "Caution" instead of a real failure (Y/N).</li>
         </ul>
       </div>
       <div class="tile">
@@ -255,8 +255,8 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
     </div>
 
     <div class="center-container">
-      <a href="Self-Healing_Lab_Architecture_Overview.png" target="_blank" rel="noopener">
-        <img src="Self-Healing_Lab_Architecture_Overview.png"
+      <a href="SelfHealingLab_Architecture_Overview.png" target="_blank" rel="noopener">
+        <img src="SelfHealingLab_Architecture_Overview.png"
              alt="Architecture overview of the Self-Healing Lab: Python agents, SQLite and the local LLM on the trusted side, the fc-core control plane in the middle, and disposable Firecracker MicroVMs on the sandbox side, all inside a VirtualBox Ubuntu VM on a Windows 11 laptop.">
       </a>
     </div>

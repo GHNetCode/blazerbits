@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Self-Healing Lab: Intro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap">
+<style>
+/* Layout: BlazerBits look. Fixed top bar (logo, Light/Dark button on the left, page links on the right),
+   a hero with a soft radial glow, then rounded tiles on a grid. Dark first, light mirrored.
+   Theme-specific values are tokens, so the system-light and the Light-button themes always match. */
+
+/* ---- dark (default) ---- */
+:root{
+  --bg:#182430; --text:#eaeaeabe; --text1:#b4c1ca; --accent:#b4c1ca;
+  --card:rgba(255,255,255,.04); --border:rgba(255,255,255,.08); --border-hover:rgba(255,255,255,.15);
+  --nav-bg:rgba(0,0,0,.55); --nav-line:rgba(0,81,255,.08);
+  --glow:rgba(60,80,120,.15); --shadow:rgba(2,89,143,.10);
+  --gold:#ffd200; --gold-soft:rgba(255,210,80,.12); --gold-line:rgba(255,210,80,.15); --step-no:#e7d47ff8;
+  --blue:#7fc0ff; --blue-soft:rgba(79,163,255,.12); --blue-line:rgba(79,163,255,.2);
+  --tag-bg:rgba(255,255,255,.06); --tag-line:rgba(255,255,255,.05);
+  --btn-line:rgba(251,202,128,.7); --arrow:rgb(255,136,0); --code-bg:rgba(255,255,255,.07);
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Inter",system-ui,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+  /* theme-specific type and image tuning */
+  --body-weight:300; --body-size:16px; --h3-weight:300; --subh-size:1.7rem;
+  --img-filter:invert(1) hue-rotate(184deg) brightness(.9) contrast(.8);
+  color-scheme:dark;
+}
+
+/* ---- light: used when the device is light and nothing is chosen, and when the Light button is pressed ---- */
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#ececec; --text:#141414; --text1:#4b5560; --accent:#3a4650;
+    --card:rgba(255,255,255,.185); --border:rgba(0,0,0,.06); --border-hover:rgba(0,0,0,.15);
+    --nav-bg:rgba(255,255,255,.521); --nav-line:rgba(0,0,0,.08);
+    --glow:rgba(60,80,120,.08); --shadow:rgba(0,0,0,.06);
+    --gold:#b8730e; --gold-soft:rgba(247,151,30,.1); --gold-line:rgba(247,151,30,.2); --step-no:#8a5608;
+    --blue:#0b5a96; --blue-soft:rgba(2,89,143,.08); --blue-line:rgba(2,89,143,.18);
+    --tag-bg:rgba(0,0,0,.04); --tag-line:rgba(0,0,0,.06);
+    --btn-line:rgba(184,115,14,.5); --code-bg:rgba(0,0,0,.06);
+    --body-weight:400; --body-size:17px; --h3-weight:400; --subh-size:1.9rem;
+    --img-filter:contrast(.8);
+    color-scheme:light;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#ececec; --text:#141414; --text1:#4b5560; --accent:#3a4650;
+  --card:rgba(255,255,255,.185); --border:rgba(0,0,0,.06); --border-hover:rgba(0,0,0,.15);
+  --nav-bg:rgba(255,255,255,.521); --nav-line:rgba(0,0,0,.08);
+  --glow:rgba(60,80,120,.08); --shadow:rgba(0,0,0,.06);
+  --gold:#b8730e; --gold-soft:rgba(247,151,30,.1); --gold-line:rgba(247,151,30,.2); --step-no:#8a5608;
+  --blue:#0b5a96; --blue-soft:rgba(2,89,143,.08); --blue-line:rgba(2,89,143,.18);
+  --tag-bg:rgba(0,0,0,.04); --tag-line:rgba(0,0,0,.06);
+  --btn-line:rgba(184,115,14,.5); --code-bg:rgba(0,0,0,.06);
+  --body-weight:400; --body-size:17px; --h3-weight:400; --subh-size:1.9rem;
+  --img-filter:contrast(.8);
+  color-scheme:light;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:var(--body-weight);font-size:var(--body-size);line-height:1.6;transition:background .4s ease,color .4s ease;overflow-x:hidden}
+img{max-width:100%;height:auto}
+h1,h2,h3{font-family:var(--sans);font-weight:300;letter-spacing:.02em;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+code{font-family:var(--mono);font-size:.82em;background:var(--code-bg);padding:.1em .4em;border-radius:5px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.gut{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+/* ---- top bar ---- */
+.top-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--nav-bg);border-bottom:1px solid var(--nav-line);
+  padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:14px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;
+  padding-left:max(30px,env(safe-area-inset-left,0px));padding-right:max(30px,env(safe-area-inset-right,0px));
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.nav-left{display:flex;align-items:center;gap:20px}
+.logo{font-family:var(--serif);font-size:1.1rem;font-weight:400;letter-spacing:.12em;text-decoration:none;opacity:.85;transition:.3s}
+.logo:hover{opacity:1}
+.mode-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .95rem;background:transparent;color:var(--text);
+  border:1px solid var(--btn-line);border-radius:100px;font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:.04em;cursor:pointer;transition:all .3s ease}
+.mode-btn:hover{transform:translateY(-1px);border-color:var(--border-hover)}
+.mode-btn svg{width:15px;height:15px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.nav-right{display:flex;gap:4px 26px;flex-wrap:wrap}
+.nav-right a{text-decoration:none;font-size:.9rem;font-weight:400;opacity:.8;transition:.3s}
+.nav-right a:hover{opacity:1}
+
+/* ---- hero ---- */
+.hero{min-height:40vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;
+  padding-top:9.5rem;padding-bottom:3.5rem;background:radial-gradient(circle at 50% 40%,var(--glow),transparent 60%);border-bottom:1px solid var(--border)}
+.hero h1{font-size:clamp(3rem,8vw,4.5rem);letter-spacing:.04em}
+.hero p.sub{font-size:1.1rem;max-width:640px;opacity:.75}
+.status{display:inline-block;background:var(--gold-soft);color:var(--gold);font-size:.62rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .85rem;border-radius:999px;border:1px solid var(--gold-line)}
+.status.blue{background:var(--blue-soft);color:var(--blue);border-color:var(--blue-line)}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.tags span{background:var(--tag-bg);padding:.25rem .75rem;border-radius:999px;font-size:.7rem;font-weight:400;letter-spacing:.04em;text-transform:uppercase;opacity:.65;border:1px solid var(--tag-line)}
+#h1Se{font-size:3.8rem}
+
+#h2AI{font-size:2.1rem
+}
+#h2AB{font-size:1.8rem
+}
+
+/* ---- content ---- */
+section.block{max-width:1200px;margin:0 auto;padding-top:4.5rem;padding-bottom:1rem}
+.head{margin-bottom:2rem}
+.head h2{font-size:clamp(2rem,5vw,2.8rem);margin-bottom:.6rem}
+.head p{max-width:680px;color:var(--text1);opacity:.9}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+.grid.g5{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.tile{display:flex;flex-direction:column;gap:.7rem;background:var(--card);border:1px solid var(--border);border-radius:24px;padding:1.8rem 1.5rem;min-width:0;
+  transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.tile:hover{transform:translateY(-6px);box-shadow:0 20px 40px var(--shadow);border-color:var(--border-hover)}
+.tile h3{font-size:1.55rem;font-weight:var(--h3-weight)}
+.tile p,.tile li{font-size:.95rem;line-height:1.6;color:var(--accent)}
+.tile .status{align-self:flex-start}
+.tile ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.35rem}
+.step-no{font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--step-no)}
+
+.principle{margin-top:2rem;padding:1.4rem 1.6rem;border:1px solid var(--border);background:var(--card);border-radius:24px;max-width:820px;margin-left:auto;margin-right:auto;text-align:center}
+.principle p{font-family:var(--serif);font-size:1.35rem;font-weight:500;line-height:1.5}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;max-width:900px;margin:2.2rem auto 0;width:100%}
+.fact{text-align:center;padding:.4rem .5rem}
+.fact b{display:block;font-family:var(--serif);font-weight:300;font-size:2.6rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.fact span{font-size:.8rem;opacity:.65}
+
+/* two sides diagram */
+.sides{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:.8rem;align-items:stretch;margin-bottom:.8rem}
+.sides .tile:hover{transform:none;box-shadow:none}
+.link{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-family:var(--mono);font-size:.7rem;color:var(--text1)}
+.link i{font-style:normal;font-size:1.3rem;color:var(--arrow)}
+.cap{font-size:.9rem;color:var(--text1);margin-bottom:3rem}
+.sub-h{font-family:var(--serif);font-size:var(--subh-size);font-weight:500;margin:0 0 1rem}
+
+/* architecture picture */
+.center-container{display:block;margin-top:3rem;text-align:center;filter:var(--img-filter)}
+.center-container img{display:inline-block}
+.img-note{margin-top:.6rem;font-size:.8rem;color:var(--text1);text-align:center}
+
+footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;padding-bottom:calc(2.5rem + env(safe-area-inset-bottom,0px))}
+
+@media (max-width:760px){
+  .top-nav{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+  .nav-right{width:100%;gap:2px 20px}
+  .hero{padding-top:10.5rem}
+  .sides{grid-template-columns:1fr}
+  .link{flex-direction:row;gap:.6rem;padding:.1rem 0}
+  .link i{transform:rotate(90deg)}
+  .tile{padding:1.5rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile,.mode-btn{transition:none}}
+
+/* ---- Intro section ---- */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:24px;background:var(--card)}
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem;min-width:640px}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:.85rem 1.1rem;border-bottom:1px solid var(--border)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl th{font-size:.7rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--step-no);white-space:nowrap}
+.tbl td{color:var(--accent)}
+.tbl td:first-child{white-space:nowrap}
+.tbl.narrow{min-width:0;max-width:520px;margin:0 auto}
+.chain{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem .8rem;margin:1.6rem 0 1.4rem}
+.chain code{font-size:.9rem;padding:.35rem .85rem;border:1px solid var(--blue-line);background:var(--blue-soft);color:var(--blue);border-radius:999px}
+.chain i{font-style:normal;color:var(--arrow);font-size:1.2rem}
+.chain small{flex-basis:100%;text-align:center;color:var(--text1);font-size:.85rem}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:0}
+.gloss div{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:1.1rem 1.3rem;min-width:0}
+.gloss dt{font-family:var(--serif);font-size:1.3rem;font-weight:500;margin-bottom:.3rem}
+.gloss dd{margin:0;font-size:.92rem;color:var(--accent)}
+.intro-gap{margin-top:3rem}
+.intro-link{color:var(--blue)}
+</style>
+</head>
+<body>
+
+<nav class="top-nav" aria-label="Site">
+  <div class="nav-left">
+    <a class="logo" href="#top">BlazerBits</a>
+    <button class="mode-btn" id="modeBtn" type="button" aria-label="Switch between light and dark">
+      <svg id="modeIcon" viewBox="0 0 24 24" aria-hidden="true"></svg>
+      <span id="modeLabel">Light</span>
+    </button>
+  </div>
+  <div class="nav-right">
+    <a href="#intro">Intro</a>
+    <a href="Self-Healing_Lab.html">Part 1</a>
+    <a href="/projects/projects.html">Projects</a>
+  </div>
+</nav>
+
+<main id="top">
+  <section class="hero gut">
+    <h1 id="h1Se">Self-Healing Lab: Intro</h1>
+    <p class="sub">The basic concepts: what an AI agent is, what the secure sandbox is, and how the parts of the lab work together.</p>
+  </section>
+
+  <section class="block gut" id="intro">
+
+<div class="head intro-gap">
+        <h2 id="h2AI">AI Agents and how they work in this Lab </h2>
+  <p class="cap" style="margin-bottom:1.4rem">An AI agent is a program that uses a large language model (LLM) to work towards a goal. Instead of answering one question and stopping, it decides what to do next, uses a tool to do it, looks at what happened, and goes round again until the goal is met or it gives up.</p>
+  <p class="cap" style="margin-bottom:1.4rem">The Self-Healing Lab provides a secure, isolated environment for testing unknown scripts, 
+      identifying bugs and attempting automated repairs. The scripts run inside their own disposable 
+      sandbox, ensuring that even broken or potentially malicious code cannot affect the host machine 
+      or surrounding environment. At its core is a team of lightweight, Python-based agents working 
+      together to analyse these scripts, diagnose failures, implement fixes, and verify that the 
+      repairs have been successful. If a repair attempt fails or cannot be verified, the issue is escalated 
+      for a person to further investigate.
+      
+      <!-- So it`s essentially a set of small programs or agents finds the failure, works out why, fixes it and proves the fix. 
+      If it fails to fix the script then it is escalated for human review.  -->
+    
+    </p>
+  <p class="cap" style="margin-bottom:1.4rem">
+    Specifically the agents in this secure lab are more limited than the definition above suggests. 
+    They pass work to each other in the same order every time, and only some of them ask the LLM for help.
+    That makes the lab closer to what Anthropic calls a workflow, where the steps are fixed in code, than to a free-roaming agent that chooses its own steps.
+    The Debugger comes closest to the agent idea, because it hands a failed test to the LLM and asks it to work out what is wrong with the script.
+    The Debugger then hands its findings and suggested fix to the Repair agent, which has no access to the LLM. 
+    The Repair agent applies the fix to a copy of the script, tests it in a sandbox and keeps it only if the test passes.
+    </p>
+  <p class="cap" style="margin-top:1rem;margin-bottom:0">For a deeper read into agents, see Anthropic's article <a class="intro-link" href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a>.</p>
+</div>
+
+
+  <h3 class="sub-h intro-gap">The four main parts of the Self-Healing Lab</h3>
+  <div class="grid">
+    <div class="tile"><h3>Python virtual environment</h3>
+      <p>This is where the four agent scripts live with
+        their running processes. - In more detail it is an 
+        isolated directory structure that contains its own
+        Python interpreter and site-packages folder
+        installed by python (pip) to allow the python 
+        scripts to run.
+    </p></div>
+    <div class="tile"><h3>Nodejs</h3>
+      <p>This is the "Control Plane" and is the gatekeeper
+        between the agents and the sandboxes. - In more detail Nodejs 
+        is a free, open-source, cross-platform JavaScript runtime 
+        environment that lets you execute JavaScript code outside a 
+        web browser — primarily for server-side and network applications.
+
+      </p></div>
+    <div class="tile"><h3>Firecracker</h3>
+      <p>Firecracker is a Virtual Machine Monitor that spins up microVMs(Sandboxes). 
+        The sandbox is the safe place where unknown code from the scripts (sent by the agents) 
+        are being tested actually runs.</p></div>
+    <div class="tile"><h3>Ollama</h3>
+      <p>Ollama is for running and managing Large Language Models locally on a computer.
+        Where here it is running the local model <code>frob/locooperator</code> to respond to
+        agents helping them explain failures and suggests fixes.</p></div>
+  </div>
+
+  <!-- <p class="cap intro-gap" style="margin-bottom:1.2rem">These four never share memory. They only talk through a file, a request and a reply, and a remote shell (described below).</p> -->
+
+  <h3 class="sub-h intro-gap">What processes are running?</h3>
+  <p class="cap" style="margin-bottom:1rem">Below are the Processes (like in taskmanager) that run while the lab runs with their descriptions.</p>
+  <div class="tbl-wrap" role="region" aria-label="Processes in the lab" tabindex="0">
+    <table class="tbl">
+      <thead><tr><th>Process</th><th>Started by</th><th>Description</th><th>Communicates with</th></tr></thead>
+      <tbody>
+        <tr><td><code>python3 -m agents.test_engineer</code></td><td><code>start_all.py</code></td><td>Agent: Runs the tests</td><td>SQLite file, control plane and Ollama</td></tr>
+        <tr><td><code>python3 -m agents.debugger</code></td><td><code>start_all.py</code></td><td>Agent: Diagnoses failures</td><td>SQLite file, Ollama</td></tr>
+        <tr><td><code>python3 -m agents.repair</code></td><td><code>start_all.py</code></td><td>Agent: Applies and tests fixes</td><td>SQLite file, control plane</td></tr>
+        <tr><td><code>python3 -m agents.supervisor</code></td><td><code>start_all.py</code></td><td>Agent: Starts the cycle and watches heartbeats</td><td>SQLite file</td></tr>
+        <tr><td><code>node</code></td><td><code>start_all.py</code></td><td>Control Plane / Node.js</td><td>HTTP Requests in, SSH out</td></tr>
+        <tr><td><code>ollama</code> </td><td>system service</td><td>Local model server<br>LLM: frob/locooperator</td><td>Requests in from agents</td></tr>
+        <tr><td><code>firecracker</code></td><td>control plane</td><td>VMM (virtual machine monitor): Launches a sandbox when an agent asks for one</td><td>SSH from the control plane</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub-h intro-gap">Why Firecracker?</h3>
+  <div class="principle" style="text-align:left;max-width:none"><p style="font-family:var(--sans);font-size:1rem;font-weight:var(--body-weight)">
+    Firecracker was built by Amazon Web Services for <strong>AWS Lambda</strong>, the service that runs customers'
+    serverless functions. Lambda has to start a fresh, isolated machine for almost every request, so Firecracker was
+    designed to be tiny and to boot in a fraction of a second. It leaves out everything a normal virtual machine carries
+    (graphics, USB, legacy hardware), which makes it very light and very fast while each run still gets its own isolated
+    virtual machine. That is why the lab can afford a brand-new sandbox for every test. To learn more check out this
+    <a class="intro-link" href="https://www.youtube.com/watch?v=Odf4iAmqsIw" target="_blank" rel="noopener">video</a>.</p></div>
+
+
+  <h3 class="sub-h intro-gap">How the agents take turns</h3>
+  <p class="cap" style="margin-bottom:0">The agents share a single table called Tasks in a small database. 
+Each agent keeps watching the table for the kind of job it handles in the Type column. When it sees one, it takes its turn
+working on the task and does the work. When finished it adds another new row again for the next agent
+completing the cycle.. Below listed are the Types for each agent (run_tests,diagnose,repair).
+     <!-- The details of the hand-off travel with the row that has been added (inserted). -->
+    </p>
+  <div class="chain" aria-label="Task types in order">
+    <code>run_tests</code><i>→</i><code>diagnose</code><i>→</i><code>repair</code><i>→</i><code>run_tests</code>
+    <small>The last "run_tests" is the Test Engineer double-checking the fix.</small>
+  </div>
+  <div class="tbl-wrap" style="max-width:520px;margin:0 auto" role="region" aria-label="Which agent handles which task type" tabindex="0">
+    <table class="tbl narrow">
+      <thead><tr><th>Type in Tasks table</th><th>Related agent</th></tr></thead>
+      <tbody>
+        <tr><td><code>run_tests</code></td><td>Test Engineer</td></tr>
+        <tr><td><code>diagnose</code></td><td>Debugger</td></tr>
+        <tr><td><code>repair</code></td><td>Repair</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cap" style="margin-top:1rem;text-align:center">The Supervisor Agent sits outside the loop: it starts the cycle and keeps an eye on everyone.</p>
+
+  <!-- <h3 class="sub-h intro-gap">Three ways the parts talk</h3>
+  <div class="grid">
+    <div class="tile"><span class="step-no">1</span><h3>A shared database (SQLite)</h3><p>Used between the agents. They leave rows in the Tasks table and pick up the ones meant for them. The agents don`t communicate directly.</p></div>
+    <div class="tile"><span class="step-no">2</span><h3>A request and a reply</h3><p>Used when a process needs something done right now. An agent asks the control plane to run code in a sandbox, or asks Ollama to explain a failure, then waits for the answer.</p></div>
+    <div class="tile"><span class="step-no">3</span><h3>A remote shell (SSH)</h3><p>Used only between the control plane and a sandbox. The control plane sends in the commands to run and reads back the output and the exit code.</p></div>
+  </div> -->
+  <!-- <p class="cap" style="margin-top:1rem">The agents only ever talk through the file and the two services. Only the control plane ever reaches inside a sandbox.</p> -->
+
+  <h3 class="sub-h intro-gap">Glossary</h3>
+  <dl class="gloss">
+    <div><dt>Process</dt><dd>A program that is running right now, with its own memory. Each agent is its own process, so if one stops, the others carry on.</dd></div>
+    <div><dt>Python virtual environment</dt><dd>A self-contained folder of Python and its libraries, so the agents run with exactly what they need and nothing else on the machine interferes.</dd></div>
+    <div><dt>Node.js</dt><dd>A way of running JavaScript outside a browser. Here it runs the control plane, a program that stays running and waits for requests.</dd></div>
+    <div><dt>Control plane</dt><dd>The one program in charge of starting and stopping sandboxes. Think of it as the gatekeeper: Agents ask and it decides.</dd></div>
+    <div><dt>SQLite</dt><dd>A database that is just a single file on disk. There is no server to run.</dd></div>
+    <div><dt>Sandbox</dt><dd>A sealed space where untrusted code can run without being able to affect anything outside it. When the run is over, it is thrown away.</dd></div>
+    <div><dt>microVM</dt><dd>A very small virtual computer, with its own memory and its own operating system, that exists for one job.</dd></div>
+    <div><dt>Firecracker</dt><dd>The program (a VMM, or virtual machine monitor) that launches and runs microVMs. AWS built it for Lambda.</dd></div>
+    <div><dt>SSH</dt><dd>A secure way to send commands to another computer, including a virtual one, and read back what it printed.</dd></div>
+    <div><dt>Exit code</dt><dd>The number a program hands back when it finishes. 0 means success and anything else means failure. The lab uses it as the verdict, never the AI's opinion.</dd></div>
+    <div><dt>Ollama and the LLM</dt><dd>Ollama runs the AI model locally, so nothing leaves the machine. The model (a large language model) explains failures and suggests fixes.</dd></div>
+    <div><dt>AI agent</dt><dd>A program that uses an LLM to work towards a goal, choosing its own next steps and using tools until the job is done.</dd></div>
+    <div><dt>Workflow</dt><dd>A fixed set of steps written in code. The program decides the order, even if an LLM does the work inside some of the steps.</dd></div>
+    <div><dt>Heartbeat</dt><dd>A small "I'm still alive" note each agent writes every few seconds. If it stops, the Supervisor knows something has gone wrong.</dd></div>
+  </dl>
+</section>
+
+  <section class="block gut" style="padding-top:2rem">
+    <div class="principle"><p>Ready for the detail? <a class="intro-link" href="Self-Healing_Lab.html">Continue to Part 1: the lab in action</a>.</p></div>
+  </section>
+</main>
+
+<footer>© BlazerBits Website • Designed by Mark Sheard</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('modeBtn');
+  var icon=document.getElementById('modeIcon'), label=document.getElementById('modeLabel');
+  var SUN='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+  var MOON='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+  function current(){
+    var a=root.getAttribute('data-theme');
+    if(a==='dark'||a==='light')return a;
+    return window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+  }
+  function paint(){
+    var next=current()==='dark'?'light':'dark';
+    label.textContent=next==='light'?'Light':'Dark';
+    icon.innerHTML=next==='light'?SUN:MOON;
+  }
+  try{var saved=localStorage.getItem('shl-theme');if(saved==='dark'||saved==='light')root.setAttribute('data-theme',saved)}catch(e){}
+  btn.addEventListener('click',function(){
+    var next=current()==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('shl-theme',next)}catch(e){}
+    paint();
+  });
+  paint();
+})();
+</script>
+
+</body>
+</html>

@@ -151,13 +151,18 @@ vite.config.ts.timestamp-*
 # Keep backups local..
 .Backups/
 .Bak/
-# Keep .BackEnd local.. (Used for NodeJS etc..)
+# Keep BackEnd local.. (Used for NodeJS etc..)
 BackEnd/
 
 # Keep temp local...
 temp/
+apps/
+
+
 # Keep DEV/temp local...
 DEV/temp
+
+
 
 
 DEV/indexDevUnderConstruction.html
