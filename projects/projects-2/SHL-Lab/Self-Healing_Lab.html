@@ -112,6 +112,17 @@ section.block{max-width:1200px;margin:0 auto;padding-top:4.5rem;padding-bottom:1
 .tile h3{font-size:1.55rem;font-weight:var(--h3-weight)}
 .tile p,.tile li{font-size:.95rem;line-height:1.6;color:var(--accent)}
 .tile .status{align-self:flex-start}
+/* clickable tile: same hover arrow as the Projects page. Without an href (Video Demo until its URL is set) it is not clickable. */
+a.tile-link{position:relative;text-decoration:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a.tile-link::after{content:"\2192";position:absolute;top:10px;right:.5rem;font-size:1.7rem;line-height:1;opacity:0;color:var(--arrow);transform:translateX(-8px);
+  transition:opacity .15s ease-in-out,transform .15s ease-in-out;
+  /* transition:opacity .5s ease,transform .5s ease; */
+  pointer-events:none}
+@media (hover:hover){a.tile-link[href]:hover::after{opacity:.6;transform:none}}
+@media (hover:none){a.tile-link[href]:active::after,a.tile-link[href]:focus::after{opacity:.6;transform:none}}
+a.tile-link[href]:focus-visible::after{opacity:.6;transform:none}
+a.tile-link:not([href]){cursor:default}
+a.tile-link:not([href]):hover{transform:none;box-shadow:none;border-color:var(--border)}
 .tile ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.35rem}
 .step-no{font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--step-no)}
 
@@ -123,7 +134,11 @@ section.block{max-width:1200px;margin:0 auto;padding-top:4.5rem;padding-bottom:1
 .fact b{display:block;font-family:var(--serif);font-weight:300;font-size:2.6rem;line-height:1.1;font-variant-numeric:tabular-nums}
 .fact span{font-size:.8rem;opacity:.65}
 
-#roadmap{padding-top: 10rem; }
+.h3-padding{padding: 1rem 0 0 0.5rem;}
+.p-padding{padding: 0.2rem 0 2rem 1.2rem;}
+.p-padding-sm{padding: 0.2rem 0 1rem 1.2rem;}
+
+#roadmap,#in-action{padding-top: 10rem; }
 
 
 /* two sides diagram */
@@ -153,7 +168,7 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
   .link i{transform:rotate(90deg)}
   .tile{padding:1.5rem}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile,.mode-btn{transition:none}}
+/* @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile,.mode-btn,a.tile-link::after{transition:none}} */
 </style>
 </head>
 <body>
@@ -168,10 +183,19 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
   </div>
   <div class="nav-right">
     <!-- To add a page later: add another link here. -->
-    <a href="#how">How it works</a>
-    <a href="#status">Status</a>
-    <a href="#roadmap">Roadmap</a>
     <a href="/projects/projects.html">Projects</a>
+    <a href="../index.html">Back</a>
+
+    <!-- <a href="#intro">Intro</a> -->
+
+    <!-- <a href="Self-Healing_Lab_Intro.html">Intro</a> -->
+    <!-- <a href="#how">How it works</a> -->
+    <!-- <a href="#status">Status</a> -->
+    <a href="#in-action">In Action</a>
+    <a href="#roadmap">Roadmap</a>
+    
+
+
   </div>
 </nav>
 
@@ -203,18 +227,18 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
         to perform testing, attempting to fix the script.</p>
     </div>
 
-    <div class="sides" role="group" aria-label="Agents call fc-core over HTTP; fc-core reaches the Firecracker MicroVM over SSH">
+    <div class="sides" role="group" aria-label="Agents call cp-njs over HTTP; cp-njs reaches the Firecracker MicroVM over SSH">
       <div class="tile"><h3>Agents</h3><p>The Agents, SQLite and Ollama all run as an ordinary user and never execute the script directly during testing. The script only runs inside the sandbox, separated by the Control Plane.</p></div>
       <div class="link"><i>⇄</i>HTTP</div>
-      <div class="tile"><h3>cp-nj (Control Plane)</h3><p>This is the Node.js server running on port 3000. It is the only part with admin/root rights: it mounts the image, boots the VM and cleans up.</p></div>
+      <div class="tile"><h3>cp-njs (Control Plane)</h3><p>This is the Node.js server running on port 3000. It is the only part with admin/root rights: it mounts the image, boots the VM and cleans up.</p></div>
       <div class="link"><i>⇄</i>SSH</div>
-      <div class="tile"><h3> MicroVM (Sandbox)</h3><p>With the help of Firecracker the MicroVM Boots up that has its own kernel and no internet. Built from a small Alpine image and deleted after every run.</p></div>
+      <div class="tile"><h3>MicroVM (Sandbox)</h3><p>With the help of Firecracker the MicroVM spins up that has its own kernel and no internet. Built from a small Alpine image and deleted after every run.</p></div>
     </div>
     <!-- <p class="cap">Agents know one call: <code>POST /sandbox/run</code>. The sandbox technology can change without touching an agent.</p> -->
 
     <h3 class="sub-h">The journey in resolving a bug.</h3>
     <div class="grid g5">
-      <div class="tile"><span class="step-no">Step 1</span><h3>Submit a task</h3><p>In the terminal a task is submitted using<code>cli.submit</code> or <code>cli.submit_prompt</code> commands that writes a task to the inbox to be checked. The Supervisor then moves it into the <code>tasks</code> table.</p></div>
+      <div class="tile"><span class="step-no">Step 1</span><h3>Submit a task</h3><p>In the terminal a task is submitted using <code>cli.submit</code> or <code>cli.submit_prompt</code> commands that writes a task to the inbox to be checked. The Supervisor then moves it into the <code>tasks</code> table.</p></div>
       <div class="tile"><span class="step-no">Step 2</span><h3>Test Engineer</h3><p>The Test Engineer agent picks up the task to check and run the script in a fresh sandbox. If the result (Using default settings) is "Exit code 0" then the script ran successfully. Anything else opens an incident.</p></div>
       <div class="tile"><span class="step-no">Step 3</span><h3>Debugger</h3><p>The incident is passed to the Debugger, which reads the submitted script's source code, runs a static check for syntax errors and missing names, and asks the LLM what is wrong. It then proposes fix for the Repair agent to handle.</p></div>
       <div class="tile"><span class="step-no">Step 4</span><h3>Repair</h3><p>The Repair agent copies and patches the submitted script and runs the real test in a new sandbox. If it fails, the task goes back to the Debugger for further diagnosis.</p></div>
@@ -235,7 +259,7 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
         </ul>
       </div>
       <div class="tile">
-        <h3>Agent & Task Recovery</h3>
+        <h3>Agent &amp; Task Recovery</h3>
         <ul>
           <li>Each agent reports a heartbeat every 3s</li>
           <li>No heartbeat for 47s puts its task back in the queue</li>
@@ -257,7 +281,7 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
     <div class="center-container">
       <a href="SelfHealingLab_Architecture_Overview.png" target="_blank" rel="noopener">
         <img src="SelfHealingLab_Architecture_Overview.png"
-             alt="Architecture overview of the Self-Healing Lab: Python agents, SQLite and the local LLM on the trusted side, the fc-core control plane in the middle, and disposable Firecracker MicroVMs on the sandbox side, all inside a VirtualBox Ubuntu VM on a Windows 11 laptop.">
+             alt="Architecture overview of the Self-Healing Lab: Python agents, SQLite and the local LLM on the trusted side, the cp-njs control plane in the middle, and disposable Firecracker MicroVMs on the sandbox side, all inside a VirtualBox Ubuntu VM on a Windows 11 laptop.">
       </a>
     </div>
     <!-- <p class="img-note">Select the picture to open it full size.</p> -->
@@ -271,38 +295,73 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
     <div class="grid g5">
       <div class="tile">
         <!-- <span class="status blue">Working</span> -->
-        <h3>A Tasks Repair loop</h3>
-        <p>When a test fails, the lab diagnoses the problem and patches a copy of the script
+        <h3 class="h3-padding">A Tasks Repair loop</h3>
+        <p class="p-padding-sm">When a test fails, the lab diagnoses the problem and patches a copy of the script
            then tests it in a new sandbox. A failed fix goes back for another attempt, up to 5 rounds.
            Your real files are only updated once a fix passes, and the Test Engineer then re-runs the
            script to confirm it works.</p>
       </div>
       <div class="tile">
         <!-- <span class="status blue">Working</span> -->
-        <h3>Supervisor (watchdog)</h3>
-        <p>Watches every agent’s heartbeat. If an agent crashes or hangs, its task goes
+        <h3 class="h3-padding">Supervisor (watchdog)</h3>
+        <p class="p-padding-sm">Watches every agent’s heartbeat. If an agent crashes or hangs, its task goes
           back in the queue to be picked up again, the agent is restarted, and a task that
           keeps failing is escalated to a person.</p>
       </div>
-      <!-- <div class="tile"><span class="status blue">Working</span><h3>Spec checks</h3>
-        <p>Describe correct behaviour with <code>cli.submit_prompt</code> and the checks C1 to C5.</p>
+      <!-- <div class="tile"><span class="status blue">Working</span><h3 class="h3-padding">Spec checks</h3>
+        <p class="p-padding-sm">Describe correct behaviour with <code>cli.submit_prompt</code> and the checks C1 to C5.</p>
       </div> -->
       <div class="tile">
         <!-- <span class="status blue">Built, off by default</span> -->
-        <h3>Audit trail</h3>
-        <p>An optional, off-by-default record of everything the lab did: every task, model prompt
+        <h3 class="h3-padding">Audit trail</h3>
+        <p class="p-padding-sm">An optional, off-by-default record of everything the lab did: every task, model prompt
           and reply, sandbox run and applied fix. Entries are chained with hashes, so any later edit
           can be detected. Replay a whole incident with <code>cli.audit_report</code>.</p>
       </div>
       <div class="tile">
         <!-- <span class="status blue">Available</span> -->
-        <h3>Bug Zoo</h3>
-        <p>A collection of twenty deliberately bugged apps with prefilled cli.submit_prompt runs. 
+        <h3 class="h3-padding">Bug Zoo</h3>
+        <p class="p-padding-sm">A collection of twenty deliberately bugged apps with prefilled <code>cli.submit_prompt</code> runs. 
           Comes with an install script that makes it easy to revert fixed scripts to their bugged state
           for further testing.</p>
       </div>
     </div>
   </section>
+
+  <section class="block gut" id="in-action">
+    <div class="head">
+      <h2>Self-Healing Lab in action</h2>
+      <!-- <p>A replay with a flow diagram & live recorded demo overview.</p> -->
+    </div>
+    <div class="grid">
+      <a class="tile tile-link" href="status_page.html">
+        <span class="status">LIVE</span>
+        <h3 class="h3-padding">Replay events with a flow diagram</h3>
+        <p class="p-padding">
+          View recorded events that can be replayed showing
+          the tasks and incidents with a flow diagram in action!          
+        </p>
+      </a>
+      <!-- Video Demo: paste the video URL into data-video-url="" below and the tile becomes a link. Until then it is not clickable. -->
+      <a class="tile tile-link" id="videoTile" data-video-url="" aria-disabled="true">
+        <span class="status">IN-PROGRESS</span>
+        <h3 class="h3-padding">Video Demo</h3>
+        <p class="p-padding">
+          Screen recording showing an overview of the 
+          Self-Healing Lab and with it resolving a bugged Script!
+        </p>
+      </a>
+
+      <!-- <div class="tile">
+        <span class="status">After</span>
+        <h3>Agentic layer</h3>
+        <p>A "Team Lead" that takes a goal such as "make these five scripts pass", writes the specs, submits them, watches incidents and reports back.</p>
+        <p>It sits on top of the MCP tools. The Supervisor stays as it is, so the lab keeps working if the model stalls.</p>
+      </div> -->
+
+    </div>
+  </section>
+
 
   <section class="block gut" id="roadmap">
     <div class="head">
@@ -312,21 +371,21 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
     <div class="grid">
       <div class="tile">
         <span class="status">Next</span>
-        <h3>RAG (Retrieval-Augmented Generation)</h3>
-        <p>Today the Debugger reads the source directly and remembers nothing. RAG will first look up the most relevant code and past incidents (the failure, the diagnosis and the fix that worked) and give them to the model along with the new failure.</p>
-        <p>The lab will keep a searchable index of this material, like the index of a book. It lives outside <code>agents.db</code>, so searching never slows the agents down. Work starts in  <code>/source_files.py</code> and the Debugger’s prompt builder.</p>
+        <h3 class="h3-padding">RAG (Retrieval-Augmented Generation)</h3>
+        <p class="p-padding-sm">Today the Debugger reads the source directly and remembers nothing. RAG will first look up the most relevant code and past incidents (the failure, the diagnosis and the fix that worked) and give them to the model along with the new failure.</p>
+        <p class="p-padding-sm">The lab will keep a searchable index of this material, like the index of a book. It lives outside <code>agents.db</code>, so searching never slows the agents down. Work starts in <code>/source_files.py</code> and the Debugger’s prompt builder.</p>
       </div>
       <div class="tile">
         <span class="status">Then</span>
-        <h3>MCP server (Model Context Protocol)</h3>
-        <p>MCP is a standard way for an AI assistant to use outside designated tools that the lab will offer.: submit a spec check, list incidents and their status, read an audit report, and read a file in a test project.</p>
-        <p>It goes through the same entry points as the command line, so an assistant has no shortcut into the database. Any change it makes is subject to the same checks as today.</p>
+        <h3 class="h3-padding">MCP server (Model Context Protocol)</h3>
+        <p class="p-padding-sm">MCP is a standard way for an AI assistant to use outside designated tools that the lab will offer: submit a spec check, list incidents and their status, read an audit report, and read a file in a test project.</p>
+        <p class="p-padding-sm">It goes through the same entry points as the command line, so an assistant has no shortcut into the database. Any change it makes is subject to the same checks as today.</p>
       </div>
       <div class="tile">
         <span class="status">After</span>
-        <h3>Agentic layer</h3>
-        <p>A "Team Lead" that takes a goal such as "make these five scripts pass", writes the specs, submits them, watches incidents and reports back.</p>
-        <p>It sits on top of the MCP tools. The Supervisor stays as it is, so the lab keeps working if the model stalls.</p>
+        <h3 class="h3-padding">Agentic layer</h3>
+        <p class="p-padding-sm">A "Team Lead" that takes a goal such as "make these five scripts pass", writes the specs, submits them, watches incidents and reports back.</p>
+        <p class="p-padding-sm">It sits on top of the MCP tools. The Supervisor stays as it is, so the lab keeps working if the model stalls.</p>
       </div>
     </div>
   </section>
@@ -363,6 +422,11 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
   });
   paint();
 })();
+</script>
+<script>
+/* Video Demo tile: becomes a link once data-video-url has a URL. */
+(function(){var t=document.getElementById('videoTile');if(!t)return;var u=(t.getAttribute('data-video-url')||'').trim();if(!u)return;
+  t.href=u;t.target='_blank';t.rel='noopener';t.removeAttribute('aria-disabled')})();
 </script>
 
 </body>
