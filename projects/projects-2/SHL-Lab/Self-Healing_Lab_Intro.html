@@ -256,9 +256,9 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
   </p>
   <p class="cap" style="margin-bottom:1.4rem">
     Out of the 4 there are 3 Agents that do the Testing -> Debugging -> Repairing of the scripts 
-    (Agent Names: Test Engineer, Debugger, Repair).
-      The fourth, the Supervisor, starts the cycle and watches the others.
-    At its core is a team of lightweight, Python-based Agents working
+      (Agent Names: Test Engineer, Debugger, Repair). The fourth, the Supervisor, starts the cycle
+      by adding submitted tasks to the queue and watches the other agents processes.
+      At its core is a team of lightweight, Python-based Agents working
       together to analyse these scripts, diagnose failures, implement fixes, and verify that the
       repairs have been successful. If a repair attempt fails or cannot be verified, 
       the incident is escalated for a person to further investigate.
@@ -274,8 +274,8 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
     They pass work to each other in the same order every time, and only some of them ask the LLM for help.
     That makes the lab closer to what Anthropic calls a workflow, where the steps are fixed in code, than to a free-roaming Agent that chooses its own steps.
     The Debugger comes closest to the "Agent" idea, because it hands a failed test to the LLM and asks it to work out what is wrong with the script.
-    The Debugger then hands its findings and suggested fix to the Repair Agent, which has no access to the LLM. 
-    The Repair Agent applies the fix to a copy of the script, tests it in a sandbox and keeps it only if the test passes.
+    The Debugger then hands its findings and suggested fix to the Repair Agent. 
+    The Repair Agent applies the fix testing it in a sandbox and keeps it only if the test passes.
     </p>
   <p class="cap" style="margin-top:1rem;margin-bottom:0">For a deeper read into Agents, see Anthropic's article <a class="intro-link" href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective Agents</a>.</p>
 </div>
