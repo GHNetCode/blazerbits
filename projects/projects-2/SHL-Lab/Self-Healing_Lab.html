@@ -228,11 +228,26 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
     </div>
 
     <div class="sides" role="group" aria-label="Agents call cp-njs over HTTP; cp-njs reaches the Firecracker MicroVM over SSH">
-      <div class="tile"><h3>Agents</h3><p>The Agents, SQLite and Ollama all run as an ordinary user and never execute the script directly during testing. The script only runs inside the sandbox, separated by the Control Plane.</p></div>
+      <div class="tile"><h3>Agents</h3>
+        <p>
+        The Agents, SQLite and Ollama all run as an ordinary user (not admin) and never execute 
+        the script directly during testing. The script only runs inside the sandbox, 
+        separated by the Control Plane.
+      </p></div>
       <div class="link"><i>⇄</i>HTTP</div>
-      <div class="tile"><h3>cp-njs (Control Plane)</h3><p>This is the Node.js server running on port 3000. It is the only part with admin/root rights: it mounts the image, boots the VM and cleans up.</p></div>
+      <div class="tile"><h3>cp-njs (Control Plane)</h3>
+        <p>
+          This is the Node.js server that runs with admin/root rights.
+           It mounts the image, boots the VM and cleans up.
+        </p>
+      </div>
       <div class="link"><i>⇄</i>SSH</div>
-      <div class="tile"><h3>MicroVM (Sandbox)</h3><p>With the help of Firecracker the MicroVM spins up that has its own kernel and no internet. Built from a small Alpine image and deleted after every run.</p></div>
+      <div class="tile"><h3>MicroVM (Sandbox)</h3>
+        <p>
+          With the help of Firecracker the MicroVM spins up 
+          that has its own kernel and no internet. Built from a small Alpine image 
+          and deleted after every run.
+        </p></div>
     </div>
     <!-- <p class="cap">Agents know one call: <code>POST /sandbox/run</code>. The sandbox technology can change without touching an agent.</p> -->
 
@@ -344,7 +359,7 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
       </a>
       <!-- Video Demo: paste the video URL into data-video-url="" below and the tile becomes a link. Until then it is not clickable. -->
       <a class="tile tile-link" id="videoTile" data-video-url="" aria-disabled="true">
-        <span class="status">IN-PROGRESS</span>
+        <span class="status">Coming soon</span>
         <h3 class="h3-padding">Video Demo</h3>
         <p class="p-padding">
           Screen recording showing an overview of the 

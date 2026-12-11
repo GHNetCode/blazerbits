@@ -137,10 +137,10 @@ section.block{max-width:1200px;margin:0 auto;padding-top:4.5rem;padding-bottom:1
 .link{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-family:var(--mono);font-size:.7rem;color:var(--text1)}
 .link i{font-style:normal;font-size:1.3rem;color:var(--arrow)}
 .cap{ font-size:.9rem;color:var(--text1);margin-bottom:3rem}
-.sub-h{font-family:var(--serif);font-size:var(--subh-size);font-weight:500;margin:  0 0 2rem}
+.sub-h{font-family:var(--serif);font-size:var(--subh-size);font-weight:500;margin:  0  0 1rem; padding-top: 3rem;}
 /* .sub-h.intro-gap{padding-top: 3rem;} */
-.h3a{padding-top: 8rem;}
-
+.h3a{padding: 6rem 0 2rem 0 ;}
+.h3b{padding: 2rem 0 1rem 0 ;}
 /* architecture picture */
 .center-container{display:block;margin-top:3rem;text-align:center;filter:var(--img-filter)}
 .center-container img{display:inline-block}
@@ -231,14 +231,14 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
     There are various ways of explaining what an Agent is and instead of trying to provide another version
     and "reinvent the wheel" I have found the result from <a href="https://search.brave.com">BRAVE's</a> response
     provides a nice succinct description and breakdown, thanks to BRAVE!
-    BRAVE's response to "what is an AI Agent?":
+    Here is BRAVE's response to "what is an AI Agent?":
   </p>
   <p class="cap" style="margin-bottom:.8rem">
     An AI Agent is a software system that uses AI to autonomously pursue goals, make decisions, and take actions
     on behalf of users.
   </p>
   <ul class="cap bullets">
-    <li><strong>Core mechanism:</strong> Built around a large language model (LLM) placed in a reasoning loop —
+    <li><strong>Core mechanism:</strong> Built around a large language model (LLM) placed in a reasoning cycle —
         it perceives its environment, plans steps, calls external tools (APIs, databases, apps), evaluates
         results, and iterates until the goal is met.</li>
     <li><strong>How it differs from a chatbot:</strong> A chatbot responds to one prompt at a time; an AI Agent can execute multi-step
@@ -249,24 +249,26 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
 </div>
 <div class="col">
   <p class="cap" style="margin-bottom:1.4rem">
-    The AI Agents in the Self-Healing Lab work together to test unknown scripts, where they
-      attempt to find all the bugs and repair them. When a script runs it is always
-      executed inside a disposable sandbox ensuring that even broken or potentially malicious
-      code cannot affect the host machine or surrounding environment.
-      
-      Out of the 4 there are 3 Agents that do the Testing, Debugging and Repairing of the
+    The AI Agents in this Self-Healing Lab work together to test unknown scripts, where they
+      attempt to find all the bugs and repair them. When an Agent tests a script, it 
+      sends it to be run inside a disposable sandbox, ensuring that even broken or 
+      potentially malicious code cannot affect the host machine or surrounding environment.
+  </p>
+  <p class="cap" style="margin-bottom:1.4rem">
+    Out of the 4 there are 3 Agents that do the Testing, Debugging and Repairing of the
       scripts which are self-explanatory (Agents: Test Engineer, Debugger, Repair).
       The fourth, the Supervisor, starts the cycle and watches the others.
- 
-      At its core is a team of lightweight, Python-based Agents working
+    At its core is a team of lightweight, Python-based Agents working
       together to analyse these scripts, diagnose failures, implement fixes, and verify that the
       repairs have been successful. If a repair attempt fails or cannot be verified, the issue is escalated 
       for a person to further investigate.
+    </p>
+      
       
       <!-- So it`s essentially a set of small programs or Agents finds the failure, works out why, fixes it and proves the fix. 
       If it fails to fix the script then it is escalated for human review.  -->
     
-    </p>
+    
   <p class="cap" style="margin-bottom:1.4rem">
     The Agents in this secure lab are limited on purpose, bringing in guardrails. 
     They pass work to each other in the same order every time, and only some of them ask the LLM for help.
@@ -275,7 +277,7 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
     The Debugger then hands its findings and suggested fix to the Repair Agent, which has no access to the LLM. 
     The Repair Agent applies the fix to a copy of the script, tests it in a sandbox and keeps it only if the test passes.
     </p>
-  <p class="cap" style="margin-top:1rem;margin-bottom:0">For a deeper read into Agents, see Anthropic's article <a class="intro-link" href="https://www.anthropic.com/engineering/building-effective-Agents" target="_blank" rel="noopener">Building effective Agents</a>.</p>
+  <p class="cap" style="margin-top:1rem;margin-bottom:0">For a deeper read into Agents, see Anthropic's article <a class="intro-link" href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective Agents</a>.</p>
 </div>
 </div>
 </div>
@@ -284,7 +286,7 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
   <h3 class="sub-h intro-gap h3a">The four main parts of the Self-Healing Lab</h3>
   <div class="grid">
     <div class="tile"><h3>Python virtual environment</h3>
-      <p>This is where the four Agent scripts live with
+      <p>This is where the four Agent scripts reside with
         their running processes. - In more detail it is an 
         isolated directory structure that contains its own
         Python interpreter and site-packages folder
@@ -311,16 +313,16 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
 
   <!-- <p class="cap intro-gap" style="margin-bottom:1.2rem">These four never share memory. They only talk through a file, a request and a reply, and a remote shell (described below).</p> -->
 
-  <h3 class="sub-h intro-gap">What processes are running?</h3>
-  <p class="cap" style="margin-bottom:1rem">Below are the Processes (like in taskmanager) that run while the lab runs with their descriptions.</p>
+  <h3 class="sub-h intro-gap h3b">What processes are running?</h3>
+  <p class="cap" style="margin: 1rem">Below are the Processes (like in Windows taskmanager) that are displayed while the lab runs with their descriptions.</p>
   <div class="tbl-wrap" role="region" aria-label="Processes in the lab" tabindex="0">
     <table class="tbl">
       <thead><tr><th>Process</th><th>Started by</th><th>Description</th><th>Communicates with</th></tr></thead>
       <tbody>
-        <tr><td><code>python3 -m Agents.test_engineer</code></td><td><code>start_all.py</code></td><td>Agent: Runs the tests</td><td>SQLite file, control plane and Ollama</td></tr>
-        <tr><td><code>python3 -m Agents.debugger</code></td><td><code>start_all.py</code></td><td>Agent: Diagnoses failures</td><td>SQLite file, Ollama</td></tr>
-        <tr><td><code>python3 -m Agents.repair</code></td><td><code>start_all.py</code></td><td>Agent: Applies and tests fixes</td><td>SQLite file, control plane</td></tr>
-        <tr><td><code>python3 -m Agents.supervisor</code></td><td><code>start_all.py</code></td><td>Agent: Starts the cycle and watches heartbeats</td><td>SQLite file</td></tr>
+        <tr><td><code>python3 -m agents.test_engineer</code></td><td><code>start_all.py</code></td><td>Agent: Runs the tests</td><td>SQLite file, control plane and Ollama</td></tr>
+        <tr><td><code>python3 -m agents.debugger</code></td><td><code>start_all.py</code></td><td>Agent: Diagnoses failures</td><td>SQLite file, Ollama</td></tr>
+        <tr><td><code>python3 -m agents.repair</code></td><td><code>start_all.py</code></td><td>Agent: Applies and tests fixes</td><td>SQLite file, control plane</td></tr>
+        <tr><td><code>python3 -m agents.supervisor</code></td><td><code>start_all.py</code></td><td>Agent: Starts the cycle and watches heartbeats</td><td>SQLite file</td></tr>
         <tr><td><code>node</code></td><td><code>start_all.py</code></td><td>Control Plane / Node.js</td><td>HTTP Requests in, SSH out</td></tr>
         <tr><td><code>ollama</code> </td><td>system service</td><td>Local model server<br>LLM: frob/locooperator</td><td>Requests in from Agents</td></tr>
         <tr><td><code>firecracker</code></td><td>control plane</td><td>VMM (virtual machine monitor): Launches a sandbox when an Agent asks for one</td><td>SSH from the control plane</td></tr>
@@ -339,27 +341,34 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
 
 
   <h3 class="sub-h intro-gap">How the Agents take turns</h3>
-  <p class="cap" style="margin-bottom:0">The Agents share a single table called Tasks in a small database. 
+  <p class="cap" >The Agents share a single table called Tasks in the SQLite DB. 
 Each Agent keeps watching the table for the kind of job it handles in the Type column. When it sees one, it takes its turn
-working on the task and does the work. When finished it adds another new row again for the next Agent
+working on the task and does the work. When finished it adds another new row for the next Agent
 completing the cycle. Below listed are the Types for each Agent (run_tests, diagnose, repair).
      <!-- The details of the hand-off travel with the row that has been added (inserted). -->
     </p>
-  <div class="chain" aria-label="Task types in order">
-    <code>run_tests</code><i>→</i><code>diagnose</code><i>→</i><code>repair</code><i>→</i><code>run_tests</code>
-    <small>The last "run_tests" is the Test Engineer double-checking the fix.</small>
-  </div>
   <div class="tbl-wrap" style="max-width:520px;margin:0 auto" role="region" aria-label="Which Agent handles which task type" tabindex="0">
     <table class="tbl narrow">
-      <thead><tr><th>Type in Tasks table</th><th>Related Agent</th></tr></thead>
+      <thead><tr><th>Agent</th><th>Type column</th></tr></thead>
       <tbody>
-        <tr><td><code>run_tests</code></td><td>Test Engineer</td></tr>
-        <tr><td><code>diagnose</code></td><td>Debugger</td></tr>
-        <tr><td><code>repair</code></td><td>Repair</td></tr>
+        <tr><td>Test Engineer</td><td><code>run_tests</code></td></tr>
+        <tr><td>Debugger</td><td><code>diagnose</code></td></tr>
+        <tr><td>Repair</td><td><code>repair</code></td></tr>
       </tbody>
     </table>
   </div>
-  <p class="cap" style="margin-top:1rem;text-align:center">The Supervisor Agent sits outside the loop: it starts the cycle and monitors the other Agents.</p>
+  <!-- <p class="cap" style="margin: 1rem 0 3rem 20rem; text-align:left; max-width:520px;"> -->
+  <p class="cap" style="margin: 1rem auto 3rem; text-align:left; max-width:520px;">
+    Note: The Supervisor Agent does not have a Task type and sits outside the cycle.
+          It's role is 1. Passing tasks to the agents that starts the cycle and 
+                       2. monitors the other Agents.
+  </p>
+  <div class="chain" aria-label="Task types in order">
+    <code>run_tests</code><i>→</i><code>diagnose</code><i>→</i><code>repair</code><i>→</i><code>run_tests</code>
+  </div>
+      <p class="cap" style="margin: 0.5rem auto 1rem; text-align:center; ;">
+      The last "run_tests" is the Test Engineer double-checking the fix.
+    </p>
 
   <!-- <h3 class="sub-h intro-gap">Three ways the parts talk</h3>
   <div class="grid">
