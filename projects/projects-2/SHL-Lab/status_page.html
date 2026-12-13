@@ -72,20 +72,26 @@ button:disabled{opacity:.4;cursor:default}
 .lk.v{flex-direction:row;gap:7px;height:60px;padding:10px 0}
 .lk i{font-style:normal;text-align:center;line-height:1.1}
 .lk.v i{text-align:left}
-.ln{position:relative;--c:var(--line)}
+.ln{position:relative;--c:var(--line);--flow:2s}
 .lk.on .ln{--c:var(--accent)}.lk.on{color:var(--accent)}
 .lk.on.llm .ln{--c:var(--llm)}.lk.on.llm{color:var(--llm)}.lk.on.vm .ln{--c:var(--vm)}.lk.on.vm{color:var(--vm)}
-.ln.r,.ln.l{width:100%;height:2px;background:repeating-linear-gradient(90deg,var(--c) 0 6px,transparent 6px 11px)}
-.ln.d,.ln.u{width:2px;height:100%;background:repeating-linear-gradient(180deg,var(--c) 0 6px,transparent 6px 11px)}
+.ln.r,.ln.l{width:100%;height:2px}
+.ln.d,.ln.u{width:2px;height:100%}
+.ln .clip{position:absolute;inset:0;overflow:hidden}
+.ln .dash{position:absolute;display:block;will-change:transform}
+.ln.r .dash{left:-11px;top:0;width:calc(100% + 11px);height:100%;background:repeating-linear-gradient(90deg,var(--c) 0 6px,transparent 6px 11px)}
+.ln.l .dash{left:0;top:0;width:calc(100% + 11px);height:100%;background:repeating-linear-gradient(90deg,var(--c) 0 6px,transparent 6px 11px)}
+.ln.d .dash{top:-11px;left:0;height:calc(100% + 11px);width:100%;background:repeating-linear-gradient(180deg,var(--c) 0 6px,transparent 6px 11px)}
+.ln.u .dash{top:0;left:0;height:calc(100% + 11px);width:100%;background:repeating-linear-gradient(180deg,var(--c) 0 6px,transparent 6px 11px)}
 .ln.r::after,.ln.l::before,.ln.d::after,.ln.u::before{content:"";position:absolute;border:5px solid transparent}
 .ln.r::after{right:-3px;top:-4px;border-left:8px solid var(--c);border-right:0}
 .ln.l::before{left:-3px;top:-4px;border-right:8px solid var(--c);border-left:0}
 .ln.d::after{bottom:-3px;left:-4px;border-top:8px solid var(--c);border-bottom:0}
 .ln.u::before{top:-3px;left:-4px;border-bottom:8px solid var(--c);border-top:0}
-.lk.on .ln.r{animation:fr .6s linear infinite}.lk.on .ln.l{animation:fl .6s linear infinite}
-.lk.on .ln.d{animation:fd .6s linear infinite}.lk.on .ln.u{animation:fu .6s linear infinite}
-@keyframes fr{to{background-position:11px 0}}@keyframes fl{to{background-position:-11px 0}}
-@keyframes fd{to{background-position:0 11px}}@keyframes fu{to{background-position:0 -11px}}
+.lk.on .ln.r .dash{animation:fr var(--flow) linear infinite}.lk.on .ln.l .dash{animation:fl var(--flow) linear infinite}
+.lk.on .ln.d .dash{animation:fd var(--flow) linear infinite}.lk.on .ln.u .dash{animation:fu var(--flow) linear infinite}
+@keyframes fr{to{transform:translateX(11px)}}@keyframes fl{to{transform:translateX(-11px)}}
+@keyframes fd{to{transform:translateY(11px)}}@keyframes fu{to{transform:translateY(-11px)}}
 @media (prefers-reduced-motion:reduce){.lk.on .ln{animation:none!important}}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
 .card{position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 12px 12px;min-width:0}
@@ -235,7 +241,11 @@ function themeLabel(){const toLight=curTheme()==="dark";$("modeLabel").textConte
 $("theme").onclick=()=>{const n=curTheme()==="dark"?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem("shl-theme",n)}catch(e){}themeLabel()};
 themeLabel();
 
+function ln(c){const d=el("div",null,"ln "+c),k=el("span",null,"clip");k.append(el("span",null,"dash"));d.append(k);return d}
+let lastKey="";
+
 function drawDiagram(active,svc,who){
+  const key=JSON.stringify([active,svc,who]);if(key===lastKey)return;lastKey=key;
   const d=$("diagram");d.replaceChildren();
   const on=new Set(active||[]),w=new Set(who||[]);
   for(const n of NODES){
@@ -260,8 +270,8 @@ function drawDiagram(active,svc,who){
   for(const l of LINKS){
     const lk=el("div",null,"lk "+l.dir+(l.res?" "+l.res:"")+(l.ends.every(k=>on.has(k))?" on":""));
     lk.style.gridColumn=l.c;lk.style.gridRow=l.r;
-    if(l.dir==="h"){lk.append(el("i",l.top),el("div",null,"ln r"),el("div",null,"ln l"),el("i",l.bot))}
-    else{lk.append(el("div",null,"ln d"),el("div",null,"ln u"),el("i",l.txt))}
+      if(l.dir==="h"){lk.append(el("i",l.top),ln("r"),ln("l"),el("i",l.bot))}
+      else{lk.append(ln("d"),ln("u"),el("i",l.txt))}
     d.append(lk)}}
 function drawAgents(list){const box=$("agents");box.replaceChildren();
  for(const a of list){const rc=resCls(a.name),c=el("div",null,"card"+(a.state==="working"?" working":"")+(rc?" "+rc:"")),h=el("h3",a.name);h.append(el("span",a.state,"st "+a.state));c.append(el("div",null,"stripe "+rc),h);
