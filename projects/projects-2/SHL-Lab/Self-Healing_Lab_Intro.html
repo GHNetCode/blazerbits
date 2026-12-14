@@ -286,10 +286,10 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
   <h3 class="sub-h intro-gap h3a">The four main parts of the Self-Healing Lab</h3>
   <div class="grid">
     <div class="tile"><h3>Python virtual environment</h3>
-      <p>This is where the four Agent scripts reside with
-        their running processes. - In more detail it is an 
-        isolated directory structure that contains its own
-        Python interpreter and site-packages folder
+      <p>This is where the four python scripts for each of
+        the Agents reside with their corresponding process.
+        - In more detail it is an isolated directory structure 
+        that contains its own Python interpreter and site-packages folder
         installed by python (pip) to allow the python 
         scripts to run.
     </p></div>
@@ -311,7 +311,7 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
         Agents helping them explain failures and suggest fixes.</p></div>
   </div>
 
-  <!-- <p class="cap intro-gap" style="margin-bottom:1.2rem">These four never share memory. They only talk through a file, a request and a reply, and a remote shell (described below).</p> -->
+  <!-- <p class="cap intro-gap" style="margin-bottom:1.2rem">These four never share memory. They only talk through a SQLite DB file, a request and a reply, and a remote shell (described below).</p> -->
 
   <h3 class="sub-h intro-gap h3b">What processes are running?</h3>
   <p class="cap" style="margin: 1rem">Below are the Processes (like in Windows taskmanager) that are displayed while the lab runs with their descriptions.</p>
@@ -319,10 +319,10 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
     <table class="tbl">
       <thead><tr><th>Process</th><th>Started by</th><th>Description</th><th>Communicates with</th></tr></thead>
       <tbody>
-        <tr><td><code>python3 -m agents.test_engineer</code></td><td><code>start_all.py</code></td><td>Agent: Runs the tests</td><td>SQLite file, control plane and Ollama</td></tr>
-        <tr><td><code>python3 -m agents.debugger</code></td><td><code>start_all.py</code></td><td>Agent: Diagnoses failures</td><td>SQLite file, Ollama</td></tr>
-        <tr><td><code>python3 -m agents.repair</code></td><td><code>start_all.py</code></td><td>Agent: Applies and tests fixes</td><td>SQLite file, control plane</td></tr>
-        <tr><td><code>python3 -m agents.supervisor</code></td><td><code>start_all.py</code></td><td>Agent: Starts the cycle and watches heartbeats</td><td>SQLite file</td></tr>
+        <tr><td><code>python3 -m agents.test_engineer</code></td><td><code>start_all.py</code></td><td>Agent: Runs the tests</td><td>SQLite DB, control plane and Ollama</td></tr>
+        <tr><td><code>python3 -m agents.debugger</code></td><td><code>start_all.py</code></td><td>Agent: Diagnoses failures</td><td>SQLite DB, Ollama</td></tr>
+        <tr><td><code>python3 -m agents.repair</code></td><td><code>start_all.py</code></td><td>Agent: Applies and tests fixes</td><td>SQLite DB, control plane</td></tr>
+        <tr><td><code>python3 -m agents.supervisor</code></td><td><code>start_all.py</code></td><td>Agent: Add`s Tasks to the Queue and watches heartbeats</td><td>SQLite DB</td></tr>
         <tr><td><code>node</code></td><td><code>start_all.py</code></td><td>Control Plane / Node.js</td><td>HTTP Requests in, SSH out</td></tr>
         <tr><td><code>ollama</code> </td><td>system service</td><td>Local model server<br>LLM: frob/locooperator</td><td>Requests in from Agents</td></tr>
         <tr><td><code>firecracker</code></td><td>control plane</td><td>VMM (virtual machine monitor): Launches a sandbox when an Agent asks for one</td><td>SSH from the control plane</td></tr>
@@ -384,7 +384,7 @@ completing the cycle. Below listed are the Types for each Agent (run_tests, diag
     <div><dt>Python virtual environment</dt><dd>A self-contained folder of Python and its libraries, so the Agents run with exactly what they need and nothing else on the machine interferes.</dd></div>
     <div><dt>Node.js</dt><dd>A way of running JavaScript outside a browser. Here it runs the control plane, a program that stays running and waits for requests.</dd></div>
     <div><dt>Control plane</dt><dd>The one program in charge of starting and stopping sandboxes. Think of it as the gatekeeper: Agents ask and it decides.</dd></div>
-    <div><dt>SQLite</dt><dd>A database that is just a single file on disk. There is no server to run.</dd></div>
+    <div><dt>SQLite</dt><dd>A database that is just a single DB file on disk. There is no server to run.</dd></div>
     <div><dt>Sandbox</dt><dd>A sealed space where untrusted code can run without being able to affect anything outside it. When the run is over, it is thrown away.</dd></div>
     <div><dt>microVM</dt><dd>A very small virtual computer, with its own memory and its own operating system, that exists for one job.</dd></div>
     <div><dt>Firecracker</dt><dd>The program (a VMM, or virtual machine monitor) that launches and runs microVMs. AWS built it for Lambda.</dd></div>
