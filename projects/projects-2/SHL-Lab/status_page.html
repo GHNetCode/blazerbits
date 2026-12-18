@@ -51,7 +51,13 @@ button:disabled{opacity:.4;cursor:default}
 .alist em.res-llm{background:linear-gradient(var(--panel),var(--panel)) padding-box,var(--llm) border-box}
 .alist em.res-vm{background:linear-gradient(var(--panel),var(--panel)) padding-box,var(--vm) border-box}
 .alist em.res-both{background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(90deg,var(--llm) 50%,var(--vm) 50%) border-box}
+
+
 .alist em.hi{color:var(--fg);font-weight:700}
+/*Comment out to disable Agent flashing*/
+.alist em.hi,.node .used em.hi{animation:agentPulse 1.5s  infinite}
+@keyframes agentPulse{0%,100%{opacity:1}70%{opacity:.8}}
+
 .alist em.hi.res-llm{box-shadow:0 0 9px color-mix(in srgb,var(--llm) 60%,transparent)}
 .alist em.hi.res-vm{box-shadow:0 0 9px color-mix(in srgb,var(--vm) 60%,transparent)}
 .alist em.hi.res-both{box-shadow:-4px 0 9px -2px color-mix(in srgb,var(--llm) 65%,transparent),4px 0 9px -2px color-mix(in srgb,var(--vm) 65%,transparent)}
@@ -61,7 +67,14 @@ button:disabled{opacity:.4;cursor:default}
 
 .node.on.res-llm{border-color:var(--llm);box-shadow:0 0 0 3px color-mix(in srgb,var(--llm) 30%,transparent),0 0 18px color-mix(in srgb,var(--llm) 35%,transparent)}
 .node.on.res-vm{border-color:var(--vm); box-shadow:0 0 0 3px color-mix(in srgb,var(--vm) 30%,transparent),0 0 18px color-mix(in srgb,var(--vm) 35%,transparent)}
+
+/* uncomment to allow for flashing of the boxes\containers for ollam and the sandbox if active.*/
+/* .node.on.res-llm{--pc:var(--llm)}.node.on.res-vm{--pc:var(--vm)}
+.node.on.res-llm,.node.on.res-vm{animation:nodePulse 2.2s ease-in-out infinite}
+@keyframes nodePulse{0%,100%{box-shadow:0 0 0 3px color-mix(in srgb,var(--pc) 30%,transparent),0 0 18px color-mix(in srgb,var(--pc) 35%,transparent)}50%{box-shadow:0 0 0 2px color-mix(in srgb,var(--pc) 10%,transparent),0 0 6px color-mix(in srgb,var(--pc) 10%,transparent)}}
+*/
 .node .used.llm em{color:var(--llm)}.node .used.vm em{color:var(--vm)}
+
 .node .used.llm em.hi{color:var(--llm);text-shadow:0 0 8px color-mix(in srgb,var(--llm) 60%,transparent)}
 .node .used.vm em.hi{color:var(--vm);text-shadow:0 0 8px color-mix(in srgb,var(--vm) 60%,transparent)}
 .node.gate{background:linear-gradient(180deg,var(--panel),var(--bg));border:2px solid var(--accent);padding:14px 10px;align-self:center;height:80%}
