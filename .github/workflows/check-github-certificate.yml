@@ -390,23 +390,84 @@ jobs:
 
             Review the certificate status above.
 
-            If the PUBLIC-FACING certificate has expired
-            or is approaching expiry, investigate the
-            Cloudflare SSL/TLS configuration and
-            certificate renewal.
+            IMPORTANT:
+            This workflow checks certificate health and
+            emails the remediation procedure below. It
+            does NOT change Cloudflare DNS records or
+            GitHub Pages settings automatically.
 
-            If the GITHUB PAGES origin certificate has
-            expired or is approaching expiry, investigate
-            GitHub Pages custom-domain configuration
-            and certificate provisioning.
+            ----------------------------------------
+            STEP 1. CLOUDFLARE - SET DNS TO DNS-ONLY
+            ----------------------------------------
 
-            If an IP check has failed, investigate
-            connectivity and certificate retrieval
-            before making DNS or SSL configuration changes.
+            In Cloudflare, open the DNS records for
+            blazerbits.uk and change these FIVE records
+            from PROXIED (orange cloud) to DNS-ONLY
+            (grey cloud):
 
-            Do not delete and re-add the custom domain
-            or change Cloudflare DNS records unless
-            troubleshooting confirms this is necessary.
+            A       @       185.199.108.153
+            A       @       185.199.109.153
+            A       @       185.199.110.153
+            A       @       185.199.111.153
+            CNAME   www     ghnetcode.github.io
+
+            ----------------------------------------
+            STEP 2. GITHUB - REPROVISION THE DOMAIN
+            ----------------------------------------
+
+            In GitHub, open repository:
+            GHNetCode/blazerbits
+
+            Go to:
+            Settings -> Pages -> Custom domain
+
+            Remove the existing custom domain:
+            blazerbits.uk
+
+            Add the custom domain again:
+            blazerbits.uk
+
+            Wait until GitHub's custom-domain check
+            reports success (GREEN).
+
+            Then enable:
+            Enforce HTTPS
+
+            Verify that this website loads:
+            https://blazerbits.uk
+
+            Do not continue until the GitHub domain
+            check is green and HTTPS is enabled.
+
+            ----------------------------------------
+            STEP 3. CLOUDFLARE - RESTORE PROXYING
+            ----------------------------------------
+
+            Return to:
+            Cloudflare -> Domains -> blazerbits.uk
+            -> DNS -> Records
+
+            Change the same FIVE records listed in
+            STEP 1 from DNS-ONLY back to PROXIED
+            (orange cloud).
+
+            ----------------------------------------
+            AFTER THE CHANGES
+            ----------------------------------------
+
+            Re-run this GitHub Actions workflow using
+            Actions -> Check GitHub Pages Certificate
+            -> Run workflow.
+
+            Confirm that the public-facing certificate
+            and all four GitHub Pages origin certificate
+            checks report HEALTHY.
+
+            If a check still fails, investigate DNS
+            propagation, Cloudflare SSL/TLS settings,
+            GitHub Pages domain verification, and
+            certificate provisioning. Do not repeatedly
+            remove and re-add the domain.
 
             ----------------------------------------
 
