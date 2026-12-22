@@ -243,6 +243,14 @@ function stepName(x){return NAMES[x.agent||TYPE_AGENT[x.type]]||x.type}
 const TYPE_AGENT={run_tests:"test-engineer",diagnose:"debugger",repair:"repair"};
 const BY_TYPE={run_tests:["agents","db","control_plane","sandbox"],repair:["agents","db","control_plane","sandbox"],diagnose:["agents","db","ollama"]};
 const TXT={run_tests:"The Test Engineer runs the tests in a fresh sandbox. The verdict is the sandbox exit code, never the model.",diagnose:"The Debugger reads the source, runs a static check (code validation) and asks the local LLM what is wrong. It edits nothing.",repair:"The Repair agent tests a proposed fix on a copy in a new sandbox. Only a passing fix reaches the real files."};
+/* A run_tests step whose result is not a plain "Passed..." had that result written by the local LLM (the Test
+   Engineer asks it to summarise a failed run). In the replay such a step is shown in two parts, as it happens
+   live: first the sandbox, then Ollama. Replay files carry no flag for this, so it is worked out from the
+   result text; a "used_llm" field on a task, if a file has one, wins. */
+const LLM_TEXT="The Test Engineer has the result back from the sandbox and is asking the local LLM to summarise it in plain English. The pass/fail verdict already came from the sandbox exit code; the model only writes the summary.";
+function usedLlm(t){if(t.used_llm!=null)return !!t.used_llm;return t.type==="run_tests"&&!!t.result&&!/^Passed/i.test(t.result)}
+let frames=[];   /* what Prev / Next / Play step through: one per task, or two for a task that used the LLM */
+function buildFrames(){frames=[];replay.tasks.forEach((t,i)=>{if(usedLlm(t))frames.push({i,phase:"sandbox"},{i,phase:"llm"});else frames.push({i,phase:null})})}
 const $=id=>document.getElementById(id);
 function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
 function fmt(s){if(s==null)return"-";s=Math.round(s);if(s<60)return s+"s";if(s<3600)return Math.floor(s/60)+"m "+s%60+"s";return Math.floor(s/3600)+"h "+Math.floor(s%3600/60)+"m"}
@@ -320,21 +328,22 @@ async function poll(){if(!live||document.hidden)return;tick++;if(fails>=3&&tick%
  }catch(e){if(!live)return;fails++;$("mode").textContent="offline";$("mode").className="pill off";
   $("narr").textContent=offlineText();drawDiagram([],null);autoLoad()}}
 
-function showStep(){const t=replay.tasks[rstep];drawDiagram(BY_TYPE[t.type]||["agents","db"],null,[t.agent||TYPE_AGENT[t.type]]);
- $("narr").textContent="Step "+(rstep+1)+" of "+replay.tasks.length+": "+(TXT[t.type]||t.type)+(t.result?"  Result: "+t.result:"");
+function showStep(){const f=frames[rstep],ti=f.i,t=replay.tasks[ti],ph=f.phase;
+ drawDiagram(ph==="llm"?["agents","db","ollama"]:(BY_TYPE[t.type]||["agents","db"]),null,[t.agent||TYPE_AGENT[t.type]]);
+ $("narr").textContent="Step "+(ti+1)+" of "+replay.tasks.length+": "+(ph==="llm"?LLM_TEXT:(TXT[t.type]||t.type))+(t.result&&ph!=="sandbox"?"  Result: "+t.result:"");
  const c=$("chain");c.replaceChildren();c.append(el("span","Agent Flow:","flow-label"));
  replay.tasks.forEach((x,i)=>{if(i){const a=el("span","\u2192","flow-arrow");a.setAttribute("aria-hidden","true");c.append(a)}
-  const s=el("span",stepName(x)+(SHOW_TASK_NO?" #"+x.id:""),"step"+(i===rstep?" cur":""));s.onclick=()=>{rstep=i;showStep()};c.append(s)});
- $("prev").disabled=rstep===0;$("next").disabled=rstep>=replay.tasks.length-1}
+  const s=el("span",stepName(x)+(SHOW_TASK_NO?" #"+x.id:""),"step"+(i===ti?" cur":""));s.onclick=()=>{rstep=frames.findIndex(q=>q.i===i);showStep()};c.append(s)});
+ $("prev").disabled=rstep===0;$("next").disabled=rstep>=frames.length-1}
 function startReplay(d){if(!d||!Array.isArray(d.tasks)||!d.tasks.length){$("narr").textContent="That file has no tasks to replay.";return}
- live=false;replay=d;rstep=0;$("mode").textContent="replay: incident "+(d.incident&&d.incident.id);$("mode").className="pill replay";
+ live=false;replay=d;rstep=0;buildFrames();$("mode").textContent="replay: incident "+(d.incident&&d.incident.id);$("mode").className="pill replay";
  $("replayctl").classList.remove("hide");$("livebox").classList.add("hide");showStep()}
 function stopReplay(){markCurrent("");fails=0;clearInterval(timer);timer=null;$("play").textContent="Play";replay=null;live=true;$("replayctl").classList.add("hide");$("livebox").classList.remove("hide");poll()}
 $("prev").onclick=()=>{if(rstep>0){rstep--;showStep()}};
-$("next").onclick=()=>{if(rstep<replay.tasks.length-1){rstep++;showStep()}};
+$("next").onclick=()=>{if(rstep<frames.length-1){rstep++;showStep()}};
 const SPEEDS=[0.1,0.2,0.5,1,1.5,2];let si=2;
 function stepMs(){return 2500/SPEEDS[si]}
-function autoStep(){if(rstep<replay.tasks.length-1){rstep++;showStep()}else{clearInterval(timer);timer=null;$("play").textContent="Play"}}
+function autoStep(){if(rstep<frames.length-1){rstep++;showStep()}else{clearInterval(timer);timer=null;$("play").textContent="Play"}}
 $("play").onclick=()=>{if(timer){clearInterval(timer);timer=null;$("play").textContent="Play";return}
  $("play").textContent="Pause";timer=setInterval(autoStep,stepMs())};
 $("speed").onclick=()=>{si=(si+1)%SPEEDS.length;$("speed").textContent="Speed "+SPEEDS[si].toFixed(2)+"x";

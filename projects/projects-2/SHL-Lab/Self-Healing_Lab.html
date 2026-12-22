@@ -440,8 +440,14 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
 </script>
 <script>
 /* Video Demo tile: becomes a link once data-video-url has a URL. */
-(function(){var t=document.getElementById('videoTile');if(!t)return;var u=(t.getAttribute('data-video-url')||'').trim();if(!u)return;
-  t.href=u;t.target='_blank';t.rel='noopener';t.removeAttribute('aria-disabled')})();
+ //(function(){
+ //var t=document.getElementById('videoTile');if(!t)return;var u=(t.getAttribute('data-video-url')||'').trim();if(!u)return;
+ //  t.href=u;t.target='_blank';t.rel='noopener';t.removeAttribute('aria-disabled') })();
+(function(){var t=document.getElementById('videoTile');if(!t)return;var raw=(t.getAttribute('data-video-url')||'').trim();if(!raw)return;
+var parsed;try{parsed=new URL(raw,window.location.href)}catch(e){return}
+if(parsed.protocol!=='http:'&&parsed.protocol!=='https:')return;
+  t.href=parsed.href;t.target='_blank';t.rel='noopener';t.removeAttribute('aria-disabled')})();
+
 </script>
 
 </body>
