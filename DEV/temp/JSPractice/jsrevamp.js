@@ -33,8 +33,8 @@ console.log(ca.length);
 
     //anonymous functions are functions that do Not have a name...
 // anonymous functions in react..:
-    <button onClick={ () =>{ console.log("Hello World.")}}
-    ></button>
+//    <button onClick={ () =>{ console.log("Hello World.")}}
+//    ></button>
 
 
 // working with conditions..// ternary operators..
