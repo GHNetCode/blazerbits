@@ -68,7 +68,7 @@ jobs:
           set -euo pipefail
 
           DOMAIN="blazerbits.uk"
-          WARNING_DAYS=14
+          WARNING_DAYS=314
           WARNING_SECONDS=$((WARNING_DAYS * 24 * 60 * 60))
 
           IPS=(
