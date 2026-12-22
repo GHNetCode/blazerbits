@@ -13,7 +13,8 @@ on:
         required: true
         type: boolean
         default: false
-
+        
+permissions: {}
 jobs:
   check-certificate:
     runs-on: ubuntu-latest
