@@ -134,13 +134,18 @@ a.tile-link:not([href]):hover{transform:none;box-shadow:none;border-color:var(--
 .fact b{display:block;font-family:var(--serif);font-weight:300;font-size:2.6rem;line-height:1.1;font-variant-numeric:tabular-nums}
 .fact span{font-size:.8rem;opacity:.65}
 
+/* #h2-padding-in-action{padding: 0 0 0 0;} */
+.h2-padding{padding: 0 0 1rem 0;}
 .h3-padding{padding: 1rem 0 0 0.5rem;}
 .p-padding{padding: 0.2rem 0 2rem 1.2rem;}
 .p-padding-sm{padding: 0.2rem 0 1rem 1.2rem;}
 
-#roadmap,#in-action{padding-top: 10rem; }
-
-
+#roadmap,#in-action,#evals{padding-top: 7rem; }
+#evals .head p{max-width:100%}
+/* #evals{display:flex;flex-direction:column;align-items:center;min-width:10vw;padding-top: 7rem; } */
+/* display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center; */
+#grid_in_action{padding-top: 0rem;}
+#evalsRpt{padding: 0.4rem 0 0 0.4rem;}
 /* two sides diagram */
 .sides{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:.8rem;align-items:stretch;margin-bottom:.8rem}
 .sides .tile:hover{transform:none;box-shadow:none}
@@ -148,12 +153,34 @@ a.tile-link:not([href]):hover{transform:none;box-shadow:none;border-color:var(--
 .link i{font-style:normal;font-size:1.3rem;color:var(--arrow)}
 .cap{font-size:.9rem;color:var(--text1);margin-bottom:3rem}
 .sub-h{font-family:var(--serif);font-size:var(--subh-size);font-weight:500;padding-top: 5rem;}
+.sub-h_in-action{padding-top: 1rem;}
+.sub-h_in-Evals{padding-top: 0rem;}
 
 /* architecture picture */
 .center-container{display:block;margin-top:6rem;text-align:center;filter:var(--img-filter)}
 .center-container img{display:inline-block}
 .img-note{margin-top:.6rem;font-size:.8rem;color:var(--text1);text-align:center}
 
+
+
+
+/* "i" word that opens a small explanation popup (used for "evals") */
+.info-word{position:relative;display:inline;padding:0;margin:0;background:none;border:0;color:var(--text);font:inherit;letter-spacing:inherit;cursor:pointer;
+  text-decoration:underline dotted;text-underline-offset:.22em}
+.info-word:hover{color:var(--gold)}
+.info-i{position:absolute;top:-.62em;right:-0.4em;width:.95em;height:.95em;border:1px solid currentColor;border-radius:50%;
+  font-family:var(--serif);font-style:italic;font-size:.72em;line-height:.9em;text-align:center;text-decoration:none;opacity:.8}
+.info-pop{position:fixed;z-index:1100;width:min(440px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;
+  background:var(--bg);border:1px solid var(--border-hover);border-radius:20px;padding:1.2rem 1.4rem 1.1rem;
+  box-shadow:0 20px 40px var(--shadow),0 8px 24px rgba(0,0,0,.25);font-size:.9rem;line-height:1.55;color:var(--text1)}
+.info-pop[hidden]{display:none}
+.info-pop h4{margin:0 2rem .5rem 0;font-family:var(--serif);font-size:1.3rem;font-weight:500;color:var(--text)}
+.info-pop ul{margin:.6rem 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.4rem}
+.info-pop b{font-weight:500;color:var(--text)}
+.info-pop .more{margin-top:.9rem;padding-top:.7rem;border-top:1px solid var(--border);font-size:.82rem;word-break:break-word}
+.info-pop .more a{color:var(--blue)}
+.info-pop .x{position:absolute;top:.6rem;right:.7rem;width:1.8rem;height:1.8rem;background:none;border:0;border-radius:50%;color:var(--text);font-size:1.3rem;line-height:1;cursor:pointer;opacity:.7}
+.info-pop .x:hover{opacity:1}
 
 
 
@@ -192,6 +219,7 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
     <!-- <a href="#how">How it works</a> -->
     <!-- <a href="#status">Status</a> -->
     <a href="#in-action">In Action</a>
+    <a href="#evals">Evals</a>
     <a href="#roadmap">Roadmap</a>
     
 
@@ -221,7 +249,7 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
 
   <section class="block gut" id="how">
     <div class="head">
-      <h2>How it works</h2>
+      <h2 class="sub-h">How it works</h2>
       <p>The agents accept submitted tasks via a shared SQLite DB
         where they then access the sandbox through the Control-Plane (NodeJS Environment)
         to perform testing, attempting to fix the script.</p>
@@ -345,15 +373,16 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
 
   <section class="block gut" id="in-action">
     <div class="head">
-      <h2>Self-Healing Lab in action</h2>
-      <!-- <p>A replay with a flow diagram & live recorded demo overview.</p> -->
+      <h2 class="sub-h sub-h_in-action">Self Healing Lab in action</h2>
+      <!-- <h2 id="h2-padding-in-action">Self-Healing Lab in action</h2> -->
+      <!-- <p>A replay with a flow diagram & live recorded demo overview.</p>   -->
     </div>
-    <div class="grid">
+    <div id="grid_in_action" class="grid">
       <a class="tile tile-link" href="status_page.html">
         <span class="status">LIVE</span>
         <h3 class="h3-padding">Replay events with a flow diagram</h3>
         <p class="p-padding">
-          View recorded events that can be replayed showing
+          Click this tile to view recorded events that can be replayed showing
           the tasks and incidents with a flow diagram in action!          
         </p>
       </a>
@@ -378,9 +407,32 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
   </section>
 
 
+  <section class="block gut" id="evals">
+    <div class="head">
+      <h2 class="sub-h sub-h_in-Evals" >Evals (Evaluations)</h2>
+      <p>Here we use <button class="info-word" id="evalsInfo" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="evalsPop">evals<span class="info-i" aria-hidden="true">i</span></button> 
+         to help measure how well the agents fix the 20 bugged scripts, ranking them from easy to hard. 
+         We can then compare the scored results when we change the LLM or the prompt. During the eval test
+         that was performed, both models resolved the first 13 easy scripts so we focused on the remaining scripts
+         which were escalated at least once (as it could not be resolved after 5 attempts).
+         The result therefore consists of the 7 scripts that were run
+         3 times per model (frob/locooperator-4b, qwen3-4b) making a total of 21 runs.
+         
+         Briefly the results showed that qwen3-4b resolved 18/21 while locooperator-4b resolved 14/21.
+         <br> 
+        <p id="evalsRpt">
+         Click <a  href="Self-Healing_Lab_Evals.html"> <span >here</span></a>
+         to view the details of the eval report.  
+         </p>
+       </P>
+    </div>
+   
+  </section>
+
+
   <section class="block gut" id="roadmap">
     <div class="head">
-      <h2>Roadmap</h2>
+      <h2 class="sub-h sub-h_in-Evals">The Roadmap Ahead</h2>
       <p>Three steps, in this order. Each builds on the one before.</p>
     </div>
     <div class="grid">
@@ -409,6 +461,18 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
 
 </main>
 
+
+<div class="info-pop" id="evalsPop" role="dialog" aria-labelledby="evalsPopTitle" hidden>
+  <button class="x" id="evalsPopClose" type="button" aria-label="Close">&times;</button>
+  <h4 id="evalsPopTitle">Evals</h4>
+  <p>Evals are structured tests that measure how well an AI system performs a task, scoring outputs across many cases rather than asserting one exact result.</p>
+  <ul>
+    <li><b>Three components:</b> A dataset of inputs, a task defining what the system does with each input, and a grader that turns output into a score (Arize, Aug 2026).</li>
+    <li><b>Grader types:</b> Code checks for deterministic rules, LLM-as-a-Judge for subjective quality, and human review for calibration, each trading cost against accuracy (Braintrust, Apr 2026).</li>
+    <li><b>Why not unit tests:</b> LLMs are non-deterministic; evals measure how often the system is correct, producing a comparable metric over time (Product Talk, Sep 2026).</li>
+  </ul>
+  <p class="more">Link: <a href="https://search.brave.com/search?q=what+are+Evals+%28Evaluations%29&source=web&conversation=09f896824b7a4face1ca0f80237f60b39fa7" target="_blank" rel="noopener">What are Evals (Evaluations)? &ndash; Brave search</a></p>
+</div>
 
 <footer>© BlazerBits Website • Designed by Mark Sheard</footer>
 
@@ -448,6 +512,42 @@ var parsed;try{parsed=new URL(raw,window.location.href)}catch(e){return}
 if(parsed.protocol!=='http:'&&parsed.protocol!=='https:')return;
   t.href=parsed.href;t.target='_blank';t.rel='noopener';t.removeAttribute('aria-disabled')})();
 
+</script>
+
+<script>
+/* Evals info popup: opens on hover (mouse) or click/tap. Hover shows it while the pointer is on the word or the popup;
+   a click pins it open. It closes on x, Esc, a click elsewhere, or when the pointer leaves (if not pinned). */
+(function(){
+  var btn=document.getElementById('evalsInfo'),pop=document.getElementById('evalsPop'),x=document.getElementById('evalsPopClose');
+  if(!btn||!pop||!x)return;
+  var pinned=false,timer=null,canHover=window.matchMedia&&matchMedia('(hover:hover)').matches;
+  function place(){
+    var r=btn.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight,vw=document.documentElement.clientWidth,vh=window.innerHeight,m=12;
+    var left=Math.min(Math.max(m,r.left),Math.max(m,vw-w-m)),top=r.bottom+10;
+    if(top+h>vh-m&&r.top-h-10>m)top=r.top-h-10;
+    top=Math.max(m,Math.min(top,vh-h-m));   /* never run off the bottom: slide up over the text instead */
+    pop.style.left=left+'px';pop.style.top=top+'px';
+  }
+  function open(focus){clearTimeout(timer);pop.hidden=false;btn.setAttribute('aria-expanded','true');place();if(focus)x.focus()}
+  function close(back){clearTimeout(timer);pinned=false;pop.hidden=true;btn.setAttribute('aria-expanded','false');if(back)btn.focus()}
+  function later(){clearTimeout(timer);if(!pinned)timer=setTimeout(function(){if(!pinned)close(false)},250)}
+  btn.addEventListener('click',function(){
+    if(pop.hidden){pinned=true;open(true)}
+    else if(!pinned){pinned=true;x.focus()}          /* opened by hover: a click keeps it open */
+    else close(false);
+  });
+  if(canHover){
+    btn.addEventListener('mouseenter',function(){if(pop.hidden)open(false);else clearTimeout(timer)});
+    btn.addEventListener('mouseleave',later);
+    pop.addEventListener('mouseenter',function(){clearTimeout(timer)});
+    pop.addEventListener('mouseleave',later);
+  }
+  x.addEventListener('click',function(){close(true)});
+  document.addEventListener('click',function(e){if(!pop.hidden&&!pop.contains(e.target)&&!btn.contains(e.target))close(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden)close(true)});
+  window.addEventListener('resize',function(){if(!pop.hidden)place()});
+  window.addEventListener('scroll',function(){if(!pop.hidden)place()},{passive:true});
+})();
 </script>
 
 </body>
