@@ -283,7 +283,7 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
     <div class="grid g5">
       <div class="tile"><span class="step-no">Step 1</span><h3>Submit a task</h3><p>In the terminal a task is submitted using <code>cli.submit</code> or <code>cli.submit_prompt</code> commands that writes a task to the inbox to be checked. The Supervisor then moves it into the <code>tasks</code> table.</p></div>
       <div class="tile"><span class="step-no">Step 2</span><h3>Test Engineer</h3><p>The Test Engineer agent picks up the task to check and run the script in a fresh sandbox. If the result (Using default settings) is "Exit code 0" then the script ran successfully. Anything else opens an incident.</p></div>
-      <div class="tile"><span class="step-no">Step 3</span><h3>Debugger</h3><p>The incident is passed to the Debugger, which reads the submitted script's source code, runs a static check for syntax errors and missing names, and asks the LLM what is wrong. It then proposes fix for the Repair agent to handle.</p></div>
+      <div class="tile"><span class="step-no">Step 3</span><h3>Debugger</h3><p>The incident is passed to the Debugger, which reads the submitted script's source code, runs a static check for syntax errors and missing names, and asks the LLM what is wrong. It then proposes a fix for the Repair agent to handle.</p></div>
       <div class="tile"><span class="step-no">Step 4</span><h3>Repair</h3><p>The Repair agent copies and patches the submitted script and runs the real test in a new sandbox. If it fails, the task goes back to the Debugger for further diagnosis.</p></div>
       <div class="tile"><span class="step-no">Step 5</span><h3>Confirm</h3><p>The Test Engineer tests the patched script. A pass confirms the fix and resolves the incident. After five failed rounds it is escalated to a person.</p></div>
     </div>
@@ -416,14 +416,12 @@ footer{text-align:center;padding:4rem 1rem 2.5rem;font-size:.8rem;opacity:.6;pad
          that was performed, both models resolved the first 13 easy scripts so we focused on the remaining scripts
          which were escalated at least once (as it could not be resolved after 5 attempts).
          The result therefore consists of the 7 scripts that were run
-         3 times per model (frob/locooperator-4b, qwen3-4b) making a total of 21 runs.
-         
-         Briefly the results showed that qwen3-4b resolved 18/21 while locooperator-4b resolved 14/21.
-         <br> 
-        <p id="evalsRpt">
+         3 times per model (frob/locooperator 4b, qwen3-4b) making a total of 21 runs.
+         Briefly the results showed that qwen3-4b resolved 18/21 while frob/locooperator 4b resolved 14/21.
+      </p>
+      <p id="evalsRpt">
          Click <a  href="Self-Healing_Lab_Evals.html"> <span >here</span></a>
-         to view the details of the eval report.  
-         </p>
+         to view the details of the eval report.
        </P>
     </div>
    
